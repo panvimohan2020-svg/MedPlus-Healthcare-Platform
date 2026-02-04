@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPlus AI Chatbot</title>
+
+    <!-- Optional: Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #021526;
+            --bg-card: #031d34;
+            --primary-blue: #0c4aa1;
+            --accent-green: #18c29c;
+            --text-main: #f5f7fb;
+            --text-muted: #a9b4c9;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: radial-gradient(circle at top left, #08305c 0%, #021526 55%, #020b16 100%);
+            color: var(--text-main);
+        }
+
+        /* Layout */
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .app-shell {
+            display: flex;
+            max-width: 1100px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(3, 29, 52, 0.96), rgba(5, 42, 76, 0.98));
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Back to home fixed button */
+        .back-home {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1200;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.06);
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+        }
+
+        .back-home:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.09);
+        }
+
+        .back-home:focus {
+            outline: 3px solid rgba(24,194,156,0.35);
+            outline-offset: 3px;
+        }
+
+        .back-home .back-icon {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .back-home .back-text {
+            display: inline-block;
+        }
+
+        /* Collapse text on very small screens to an icon-only button */
+        @media (max-width: 480px) {
+            .back-home {
+                padding: 8px;
+                width: 40px;
+                height: 40px;
+                justify-content: center;
+                border-radius: 10px;
+            }
+
+            .back-home .back-text {
+                display: none;
+            }
+        }
+
+        .info-panel {
+            flex: 1.1;
+            padding: 28px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: radial-gradient(circle at top left, #0c4aa1 0%, #031725 55%, #020815 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 10% 0, rgba(24, 194, 156, 0.16) 0, transparent 60%),
+                        radial-gradient(circle at 100% 80%, rgba(12, 74, 161, 0.35) 0, transparent 55%);
+            pointer-events: none;
+        }
+
+        .info-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-green), #2af0c8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #021526;
+            font-size: 18px;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-text span:first-child {
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #d0e7ff;
+        }
+
+        .brand-text span:last-child {
+            font-weight: 400;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .info-heading {
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .info-highlight {
+            color: var(--accent-green);
+        }
+
+        .info-subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+            max-width: 320px;
+            margin-bottom: 22px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .pill {
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(3, 16, 30, 0.7);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #d1e3ff;
+        }
+
+        .pill-icon {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-green);
+        }
+
+        .quote-block {
+            font-size: 13px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(1, 9, 18, 0.85);
+            border: 1px solid rgba(24, 194, 156, 0.3);
+            color: #dffaf3;
+            max-width: 340px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .quote-block::before {
+            content: "“";
+            position: absolute;
+            font-size: 32px;
+            opacity: 0.12;
+            top: -8px;
+            left: 8px;
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--accent-green);
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .feature-item {
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d2def0;
+        }
+
+        .feature-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .info-footer {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .trust-text {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .trust-text span {
+            color: var(--accent-green);
+            font-weight: 500;
+        }
+
+        .status-pill {
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(1, 35, 18, 0.9);
+            border: 1px solid rgba(24, 194, 156, 0.6);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #dffaf3;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34eb9e;
+            box-shadow: 0 0 10px rgba(24, 194, 156, 0.8);
+        }
+
+        /* Doctor SVG Section */
+        .doctor-illustration {
+            position: absolute;
+            right: -40px;
+            bottom: -20px;
+            width: 240px;
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Right panel (Chat) */
+        .chat-panel {
+            flex: 1.1;
+            background: linear-gradient(135deg, #031725, #041f38);
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border-subtle);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .header-main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title span.icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 30% 0, #ffffff 0, #18c29c 25%, #0c4aa1 75%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .header-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .header-badge {
+            font-size: 11px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: rgba(24, 194, 156, 0.08);
+            border: 1px solid rgba(24, 194, 156, 0.4);
+            color: var(--accent-green);
+        }
+
+        .chat-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at top, rgba(18, 52, 95, 0.9) 0, rgba(3, 20, 40, 0.96) 55%, rgba(3, 16, 30, 0.97) 100%);
+            border-radius: 18px;
+            padding: 14px 14px 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        #chatbox {
+            height: 360px;
+            overflow-y: auto;
+            padding-right: 6px;
+            scroll-behavior: smooth;
+        }
+
+        .msg {
+            margin: 10px 0;
+            padding: 10px 14px;
+            max-width: 78%;
+            border-radius: 16px;
+            line-height: 1.45;
+            font-size: 14px;
+            animation: msgPop 0.25s ease-out;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        @keyframes msgPop {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .user {
+            margin-left: auto;
+            background: linear-gradient(135deg, #0c4aa1, #18c29c);
+            color: #f6fffe;
+            box-shadow: 0 0 14px rgba(24, 194, 156, 0.55);
+        }
+
+        .bot {
+            margin-right: auto;
+            background: rgba(2, 12, 24, 0.95);
+            color: #e4efff;
+            border: 1px solid rgba(112, 178, 255, 0.35);
+        }
+
+        .typing {
+            font-style: italic;
+            opacity: 0.85;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%,100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .input-area {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(3, 16, 30, 0.9);
+            color: var(--text-main);
+            border-radius: 999px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #7f8ba6;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            background: linear-gradient(135deg, #18c29c, #0c4aa1);
+            color: #021526;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, filter 0.15s ease-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        button:hover {
+            transform: translateY(-1px) scale(1.03);
+            filter: brightness(1.05);
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.55);
+        }
+
+        button:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        button span.send-icon {
+            font-size: 14px;
+        }
+
+        /* Custom scrollbar */
+        #chatbox::-webkit-scrollbar {
+            width: 6px;
+        }
+        #chatbox::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #chatbox::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .app-shell {
+                flex-direction: column;
+                max-width: 100%;
+            }
+
+            .info-panel {
+                padding: 22px 18px 80px 18px;
+                min-height: 260px;
+            }
+
+            .doctor-illustration {
+                opacity: 0.4;
+                width: 210px;
+                right: -40px;
+                bottom: -40px;
+            }
+
+            .chat-panel {
+                padding: 18px 16px 20px 16px;
+            }
+
+            #chatbox {
+                height: 310px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-wrapper {
+                padding: 10px;
+            }
+
+            .info-heading {
+                font-size: 20px;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            #chatbox {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="back-home" href="{{ url_for('index_bp.home') }}" aria-label="Back to Home">
+        <span class="back-icon">←</span>
+        <span class="back-text">Back to Home</span>
+    </a>
+<div class="page-wrapper">
+    <div class="app-shell">
+        <!-- LEFT: Doctor + quotes + speciality -->
+        <section class="info-panel">
+            <div class="info-inner">
+                <div class="logo-row">
+                    <div class="logo-mark">M+</div>
+                    <div class="brand-text">
+                        <span>MedPlus Health</span>
+                        <span>Smarter care. Anytime, anywhere.</span>
+                    </div>
+                </div>
+
+                <h1 class="info-heading">
+                    Your <span class="info-highlight">AI Health Companion</span><br>
+                    for quick, reliable guidance.
+                </h1>
+                <p class="info-subtext">
+                    Ask symptom-related questions, understand medicines, and get structured
+                    health advice in seconds. Designed to support, not replace, your doctor.
+                </p>
+
+                <div class="pill-row">
+                    <span class="pill"><span class="pill-icon"></span> 24×7 AI-powered triage</span>
+                    <span class="pill"><span class="pill-icon"></span> Symptom & medicine queries</span>
+                    <span class="pill"><span class="pill-icon"></span> Privacy-first conversations</span>
+                    <span class="pill"><span class="pill-icon"></span> Guided follow-up questions</span>
+                </div>
+
+                <div class="quote-block">
+                    “The right question at the right time can change a diagnosis —
+                    MedPlus helps you ask better questions.”
+                    <span class="quote-author">— MedPlus Clinical Advisors</span>
+                </div>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-dot">✓</div>
+                        Evidence-inspired AI suggestions
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-dot">✓</div>
+                        Easy-to-understand explanations
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-dot">✓</div>
+                        Helps you prepare for doctor visits
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-dot">✓</div>
+                        Tailored follow-up questions
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-footer">
+                <div class="trust-text">
+                    Trusted by <span>patients & caregivers</span><br>
+                    for intelligent health conversations.
+                </div>
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    MedPlus AI is online
+                </div>
+            </div>
+
+            <!-- Simple Doctor SVG Illustration -->
+            <svg class="doctor-illustration" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="doc-coat" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+                        <stop offset="100%" stop-color="#d8e7ff" stop-opacity="0.98" />
+                    </linearGradient>
+                    <linearGradient id="doc-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0c4aa1" stop-opacity="0.9" />
+                        <stop offset="100%" stop-color="#18c29c" stop-opacity="0.9" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Background blob -->
+                <path d="M10 130C10 60 60 10 125 10C175 10 210 45 210 95C210 160 175 250 120 250C60 250 10 200 10 130Z"
+                      fill="url(#doc-bg)" opacity="0.22"/>
+
+                <!-- Body/coat -->
+                <path d="M70 220C70 180 80 145 110 145C140 145 150 180 150 220L70 220Z" fill="url(#doc-coat)"/>
+                <path d="M110 146L92 220" stroke="#c0d6ff" stroke-width="3" stroke-linecap="round"/>
+                <path d="M110 146L128 220" stroke="#c0d6ff" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Neck -->
+                <rect x="100" y="118" width="20" height="18" rx="6" fill="#f4c9a5"/>
+
+                <!-- Face -->
+                <circle cx="110" cy="96" r="28" fill="#f4c9a5"/>
+                <path d="M92 95Q96 88 100 88" stroke="#ad7c5b" stroke-width="2" stroke-linecap="round"/>
+                <path d="M120 88Q124 88 128 95" stroke="#ad7c5b" stroke-width="2" stroke-linecap="round"/>
+                <path d="M100 107Q110 114 120 107" stroke="#b1734c" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Hair -->
+                <path d="M84 96C84 76 96 64 114 64C130 64 140 74 140 92C134 82 126 78 118 78C104 78 94 86 84 96Z"
+                      fill="#1c2745"/>
+
+                <!-- Stethoscope -->
+                <path d="M85 135C83 147 90 158 100 160" stroke="#2c3e60" stroke-width="3" stroke-linecap="round"/>
+                <path d="M135 135C137 147 130 158 120 160" stroke="#2c3e60" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="100" cy="160" r="5" fill="#18c29c"/>
+                <circle cx="120" cy="160" r="5" fill="#18c29c"/>
+                <path d="M100 160C103 167 117 167 120 160" stroke="#2c3e60" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Pocket & cross -->
+                <rect x="126" y="180" width="24" height="20" rx="3" fill="#e4efff"/>
+                <path d="M136 185V195M131 190H141" stroke="#0c4aa1" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </section>
+
+        <!-- RIGHT: Chat section (functionality unchanged) -->
+        <section class="chat-panel">
+            <div class="header">
+                <div class="header-main">
+                    <div class="header-title">
+                        <span class="icon">🩺</span>
+                        MedPlus AI Health Assistant
+                    </div>
+                    <span class="header-sub">
+                        Ask about symptoms, medicines, reports & general health queries.
+                    </span>
+                </div>
+                <div class="header-badge">
+                    Powered by AI • Beta
+                </div>
+            </div>
+
+            <div class="chat-card">
+                <div id="chatbox"></div>
+
+                <div class="input-area">
+                    <input id="messageInput" type="text"
+                           placeholder="Describe your symptom or question (e.g., 'I have a headache with fever')..." />
+                    <button onclick="sendMessage()">
+                        <span>Send</span>
+                        <span class="send-icon">➤</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    const chatbox = document.getElementById("chatbox");
+
+    function addMessage(text, sender) {
+        let msg = document.createElement("div");
+        msg.className = "msg " + sender;
+        msg.innerHTML = text;
+        chatbox.appendChild(msg);
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    async function sendMessage() {
+        let input = document.getElementById("messageInput");
+        let text = input.value.trim();
+
+        if (!text) return;
+
+        addMessage(text, "user");
+        input.value = "";
+
+        addMessage("Typing...", "bot typing");
+
+        let response = await fetch("{{ url_for('chatbot_bp.chatbot_reply') }}", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text })
+        });
+
+        let data = await response.json();
+
+        document.querySelector(".typing")?.remove();
+
+        addMessage(data.reply, "bot");
+    }
+
+    document.getElementById('messageInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

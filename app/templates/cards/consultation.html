@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Consultation | MedPlus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Keep your external file if you want, this inline CSS will override where needed -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cards/consultation.css') }}">
+
+  <!-- Optional: Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #021526;
+      --bg-card: #031d34;
+      --primary-blue: #0c4aa1;
+      --accent-green: #18c29c;
+      --text-main: #f5f7fb;
+      --text-muted: #a9b4c9;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top left, #08305c 0%, #021526 55%, #020b16 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Back button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--text-main);
+      font-size: 13px;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.06) 0, rgba(3,16,30,0.95) 60%);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, border-color 0.12s ease-out;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(24, 194, 156, 0.7);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.5);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+
+    .content-shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 26px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Left panel – heading + form */
+    .left-panel {
+      background: linear-gradient(140deg, rgba(3, 29, 52, 0.98), rgba(4, 36, 67, 0.98));
+      border-radius: 22px;
+      padding: 24px 24px 26px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(24, 194, 156, 0.2) 0, transparent 55%),
+                  radial-gradient(circle at 120% 120%, rgba(12, 74, 161, 0.35) 0, transparent 60%);
+      pointer-events: none;
+    }
+
+    .consult-header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 18px;
+    }
+
+    .consult-subtitle {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .consult-title {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .consult-highlight {
+      color: var(--accent-green);
+    }
+
+    .consult-description {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 360px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(3, 16, 30, 0.88);
+      color: #d7e5ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px rgba(24, 194, 156, 0.8);
+    }
+
+    .consultation-form {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+    }
+
+    .consultation-form-inner {
+      margin-top: 8px;
+      padding: 14px 16px 16px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(8, 40, 74, 0.95) 0, rgba(3, 18, 35, 0.98) 60%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .consultation-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 12px;
+      color: #ccd8f0;
+    }
+
+    input[type="date"],
+    input[type="time"] {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(153, 182, 222, 0.5);
+      background: rgba(2, 13, 27, 0.95);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input[type="date"]:focus,
+    input[type="time"]:focus {
+      border-color: rgba(24, 194, 156, 0.8);
+      box-shadow: 0 0 0 1px rgba(24, 194, 156, 0.6);
+      background: rgba(2, 18, 37, 0.98);
+    }
+
+    button[type="submit"] {
+      margin-top: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #18c29c, #0c4aa1);
+      color: #021526;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.55);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, filter 0.15s ease-out;
+      width: 100%;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-1px) scale(1.02);
+      filter: brightness(1.03);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-icon {
+      font-size: 14px;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #ffb3b3;
+      background: rgba(110, 19, 24, 0.35);
+      border-radius: 10px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 129, 129, 0.35);
+    }
+
+    .consult-footer-note {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .consult-footer-note span {
+      color: var(--accent-green);
+      font-weight: 500;
+    }
+
+    /* Right panel – doctors list */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .right-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 2px 4px;
+    }
+
+    .right-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .right-title {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .right-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .right-badge {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(24, 194, 156, 0.08);
+      border: 1px solid rgba(24, 194, 156, 0.45);
+      color: var(--accent-green);
+    }
+
+    .doctor-cards-container {
+      flex: 1;
+      background: linear-gradient(135deg, #031725, #041f38);
+      border-radius: 22px;
+      padding: 16px 16px 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .doctor-list-scroller {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .doctor-card {
+      background: radial-gradient(circle at top left, rgba(12, 74, 161, 0.35) 0, rgba(3, 18, 35, 0.98) 55%);
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .doctor-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .doctor-card h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .doc-tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(2, 13, 27, 0.95);
+      border: 1px solid rgba(153, 182, 222, 0.6);
+      color: #d3e4ff;
+    }
+
+    .doctor-card p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .doctor-card strong {
+      color: #dbe6ff;
+      font-weight: 500;
+    }
+
+    .doc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 4px;
+    }
+
+    .doc-meta-chip {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(153, 182, 222, 0.6);
+      background: rgba(3, 16, 30, 0.9);
+      color: #cfddff;
+    }
+
+    .book-btn {
+      margin-top: 10px;
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #18c29c, #0c4aa1);
+      color: #021526;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.55);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, filter 0.15s ease-out;
+    }
+
+    .book-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      filter: brightness(1.04);
+      box-shadow: 0 16px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .book-btn:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .book-icon {
+      font-size: 13px;
+    }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .empty-highlight {
+      color: var(--accent-green);
+      font-weight: 500;
+    }
+
+    /* Scrollbar */
+    .doctor-list-scroller::-webkit-scrollbar {
+      width: 6px;
+    }
+    .doctor-list-scroller::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .doctor-list-scroller::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .content-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .left-panel, .doctor-cards-container {
+        border-radius: 18px;
+      }
+      .doctor-list-scroller {
+        max-height: 320px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 12px;
+      }
+      .consult-title {
+        font-size: 20px;
+      }
+      .consultation-form-inner {
+        padding: 12px 12px 14px;
+      }
+      .right-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <a href="{{ url_for('index_bp.home') }}" class="back-btn">
+      ⬅ Back to Dashboard
+    </a>
+
+    <div class="content-shell">
+      <!-- LEFT: Description + form -->
+      <section class="left-panel">
+        <div class="consult-header">
+          <div class="consult-subtitle">Doctor Consultation</div>
+          <h2 class="consult-title">
+            Find the <span class="consult-highlight">right doctor</span><br>
+            at a time that suits you.
+          </h2>
+          <p class="consult-description">
+            Select your preferred date and time to see which specialists are available
+            for an online or in-clinic consultation through MedPlus.
+          </p>
+
+          <div class="badge-row">
+            <div class="badge">
+              <span class="badge-dot"></span>
+              Real-time schedule visibility
+            </div>
+            <div class="badge">
+              <span class="badge-dot"></span>
+              Filtered by availability
+            </div>
+            <div class="badge">
+              <span class="badge-dot"></span>
+              Quick booking in a few clicks
+            </div>
+          </div>
+        </div>
+
+        <div class="consultation-form">
+          <div class="consultation-form-inner">
+            <form method="POST">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="date">Preferred Date</label>
+                  <input type="date" name="date" value="{{ selected_date }}" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="time">Preferred Time</label>
+                  <input type="time" name="time" value="{{ selected_time }}" required>
+                </div>
+              </div>
+
+              <button type="submit">
+                <span>Check Doctor Availability</span>
+                <span class="btn-icon">🔍</span>
+              </button>
+            </form>
+
+            {% if message %}
+              <p class="message">{{ message }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="consult-footer-note">
+          Note: MedPlus helps you discover doctors based on their schedule.  
+          For emergencies, please visit your nearest <span>hospital or clinic</span> immediately.
+        </div>
+      </section>
+
+      <!-- RIGHT: Doctors result list -->
+      <section class="right-panel">
+        <div class="right-header">
+          <div class="right-title-block">
+            <div class="right-title">Available Doctors</div>
+            <div class="right-subtitle">
+              Matching your selected date and time.
+            </div>
+          </div>
+          <div class="right-badge">
+            Live schedule • Updated in real-time
+          </div>
+        </div>
+
+        <div class="doctor-cards-container">
+          {% if doctors %}
+            <div class="doctor-list-scroller">
+              {% for doc in doctors %}
+                <div class="doctor-card">
+                  <div class="doctor-header-row">
+                    <h3>{{ doc.doctor_name }}</h3>
+                    <span class="doc-tag">{{ doc.specialization }}</span>
+                  </div>
+
+                  <p><strong>Email:</strong> {{ doc.doctor_email }}</p>
+                  <p><strong>Available:</strong> {{ doc.entry_time }} – {{ doc.exit_time }}</p>
+                  <p><strong>Days:</strong> {{ doc.available_days }}</p>
+
+                  <div class="doc-meta-row">
+                    <div class="doc-meta-chip">
+                      ⏱ Slot between {{ selected_time if selected_time else "your chosen time" }}
+                    </div>
+                    <div class="doc-meta-chip">
+                      📅 {{ selected_date if selected_date else "Selected date" }}
+                    </div>
+                  </div>
+
+                  <a class="book-btn" href="{{ url_for('consult_bp.new_appointment', doctor_email=doc.doctor_email) }}">
+                    <span>Book This Doctor</span>
+                    <span class="book-icon">➤</span>
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="empty-state">
+              <div>
+                <div>No doctors to show yet.</div>
+                <div>Choose a <span class="empty-highlight">date & time</span> above and check availability.</div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

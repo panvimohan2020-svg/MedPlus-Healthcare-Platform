@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MedPlus Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sections/prescriptions.css') }}">
+    <script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <button class="toggle-btn" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h4>
+            {% if session.get('role') == 'user' %}
+            User Dashboard
+            {% elif session.get('role') == 'doctor' %}
+            Doctor Dashboard
+            {% else %}
+            MedPlus Dashboard
+            {% endif %}
+        </h4>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <h2 class="logo"><span class="orange">Med</span><span class="green">Plus</span></h2>
+            <ul class="dashboard-menu">
+                <li><a href="{{ url_for('dashboard_bp.dashboard_home') }}"
+                    class="dashboard-option {% if section == 'home' %}active{% endif %}">Home</a></li>
+                <li><a href="{{ url_for('dashboard_bp.profile') }}"
+                        class="dashboard-option {% if section == 'profile' %}active{% endif %}">Profile</a></li>
+                <li><a href="{{ url_for('dashboard_bp.prescriptions') }}"
+                        class="dashboard-option {% if section == 'prescriptions' %}active{% endif %}">Prescriptions</a>
+                </li>
+                <li><a href="{{ url_for('dashboard_bp.show_appointments') }}"
+                        class="dashboard-option {% if section == 'appointments' %}active{% endif %}">Appointments</a>
+                </li>
+                <li><a href="{{ url_for('dashboard_bp.logout') }}"
+                        class="dashboard-option {% if section == 'logout' %}active{% endif %}">Logout</a></li>
+                <li>
+                    <a href="{{ url_for('dashboard_bp.delete_account') }}" class="dashboard-option {% if section == 'delete' %}active{% endif %}" style="color:#fff;background:#e53e3e;padding:10px 12px;border-radius:6px;display:block;text-decoration:none;">Delete Account</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            {% include content %}
+        </main>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f2f6f9;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.back-btn {
+  position: absolute;
+  top: 20px;
+  background-color: rgb(85, 128, 255);
+  color: white;
+  left: 20px;
+  z-index: 999;
+  font-size: 14px;
+  padding: 6px 12px;
+  font-weight: 500;
+  border-radius: 8px;
+text-decoration: none;
+  &:hover {
+    transition: 0.2s;
+    background-color: #000dc4;
+  }
+}
+
+.consultation-form {
+  background: #fff;
+  padding: 25px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+  animation: slideUp 0.5s ease-in-out;
+}
+
+.consultation-form h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #2c3e50;
+}
+
+.consultation-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.consultation-form input,
+.consultation-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.consultation-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #3c9a5f;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.consultation-form button:hover {
+  background-color: #328151;
+}
+
+.message {
+  text-align: center;
+  color: crimson;
+  font-weight: 500;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}

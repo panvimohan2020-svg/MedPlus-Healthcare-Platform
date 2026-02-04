@@ -1,0 +1,30 @@
+<div class="prescriptions-container">
+    <h2>Your Prescriptions</h2>
+    {%if prescriptions%}
+      {% for pres in prescriptions %}
+      <div class="prescription-card">
+        <h3>{{ pres.diagnosis }}</h3>
+        <p><strong>Date:</strong> {{ pres.date }}</p>
+        <p><strong>Doctor:</strong> {{ pres.doctor_email }}</p>
+        <p><strong>Medicines:</strong></p>
+        <ul>
+          {%if pres.medicines %}
+            {% for med in pres.medicines %}
+              <li>{{ med.name }} - {{ med.dose }} ({{ med.time }})</li>
+            {% endfor %}
+          {%else%}
+            <li>No Prescriptions</li>
+          {%endif%}
+        </ul>
+        {% if role == 'doctor' %}
+          <a href="{{ url_for('dashboard_bp.edit_prescription', id=pres.id) }}">Edit</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="no-prescriptions">
+      <p>No prescriptions available.</p>
+      <p>Ask your doctor to prescribe you medicines.</p>
+    {%endif%}
+  </div>
+  

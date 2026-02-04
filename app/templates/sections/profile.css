@@ -1,0 +1,89 @@
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  
+  margin: 0;
+  padding: 0;
+}
+
+.profile-card {
+  max-width: 600px;
+  background-color:rgb(255, 255, 255);
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 12px;
+  
+  text-align: center;
+  transition: 0.3s;
+}
+
+.profile-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.slot-list {
+  list-style: none;
+  padding: 0;
+}
+
+.slot-list li {
+  padding: 8px;
+  margin-bottom: 5px;
+  background: #f0f8ff;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.slot-list a {
+  color: red;
+  text-decoration: none;
+}
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 3px solid #ff6600;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+p {
+  margin: 0.5rem 0;
+  color: #555;
+  font-size: 1rem;
+}
+
+p strong {
+  color: #111;
+}
+
+a {
+  margin-left: 10px;
+  font-size: 0.95rem;
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: #ff6600;
+}
+
+/* Responsive layout */
+@media screen and (max-width: 768px) {
+  .profile-card {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .profile-pic {
+    width: 120px;
+    height: 120px;
+  }
+}

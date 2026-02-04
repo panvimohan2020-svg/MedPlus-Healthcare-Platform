@@ -1,0 +1,19 @@
+<div class="section delete-account">
+    <h2>Delete Account</h2>
+    <p class="muted">This action will permanently remove your account and related data (appointments, prescriptions). This cannot be undone.</p>
+
+    {% if error %}
+        <div style="color:#9b2c2c;background:#fff5f5;padding:10px;border-radius:6px;margin-bottom:12px;">{{ error }}</div>
+    {% endif %}
+
+    <div style="margin-top:20px;">
+        <form method="post" action="{{ url_for('dashboard_bp.delete_account') }}">
+            <label for="password">Confirm Password</label><br>
+            <input type="password" id="password" name="password" required style="padding:8px;margin-top:6px;width:320px;max-width:100%;box-sizing:border-box;" />
+            <div style="margin-top:12px;">
+                <button type="submit" style="background:#e53e3e;color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;">Yes, delete my account</button>
+                <a href="{{ url_for('dashboard_bp.profile') }}" style="margin-left:12px;color:#333;text-decoration:underline;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

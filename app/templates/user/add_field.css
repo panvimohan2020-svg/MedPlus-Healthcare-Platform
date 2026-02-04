@@ -1,0 +1,69 @@
+body{
+background: linear-gradient(to right, #e0f7fa, #ffffff);
+font-family: 'Open Sans',
+sans-serif;
+height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+
+overflow: hidden;
+margin: 0;
+}
+.field-container{
+    border:2px solid black;
+    border-radius: 10px;
+    padding: 2%;
+    background:white;
+
+}
+input:hover{
+    position: relative;
+    border: 2px solid blue;
+    border-radius: 5px;
+    
+}
+h2{
+    text-align: center;
+    padding-bottom: 20px;
+}
+label{
+    padding: 20px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+button{
+    margin-left: 20px;
+    background: rgb(255, 0, 0);
+    font-size: 2vh;
+    color: white;
+    font-weight: bold;
+    
+    box-shadow:none;
+    border: none;
+    
+    
+    top: 40px;
+    &:hover{
+        color: black;
+        transition: 0.2s;
+        cursor: pointer;
+        background: rgb(0, 255, 13);
+    }
+}
+.back-btn {
+    position: absolute;
+    top: 20px;
+    background-color: rgb(85, 128, 255);
+    color: white;
+    left: 20px;
+    z-index: 999;
+    font-size: 14px;
+    padding: 6px 12px;
+    font-weight: 500;
+    border-radius: 8px;
+    text-decoration: none;
+    &:hover {
+        transition: 0.2s;
+        background-color: #000dc4;
+    }
+}

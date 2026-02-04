@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register-MedPlus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/doctor/register.css') }}">
+</head>
+
+<body>
+    <a href="{{ url_for('index_bp.home') }}" class="back-btn btn btn-outline-primary">
+        ⬅ Back
+    </a>
+    <div class="container">
+        <form class="form" method="POST" action="{{ url_for('doctor_bp.doctor_register') }}">
+            <h2>Doctor Registration</h2>
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+            <div class="form-group">
+                <input type="text" name="name" required>
+                <label>Full Name</label>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" required>
+                <label>Email Address</label>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" required>
+                <label>Password</label>
+            </div>
+            <div class="form-group">
+                <input type="password" name="confirm_password" required>
+                <label>Confirm Password</label>
+            </div>
+            <button type="submit" class="btn">Send OTP</button>
+            <div style="color:red;text-align:center">{{message}}</div>
+            <p class="login-link">Already have an account? <a href="{{ url_for('doctor_bp.doctor_login') }}">Login</a></p>
+        </form>
+    </div>
+</body>
+
+</html>

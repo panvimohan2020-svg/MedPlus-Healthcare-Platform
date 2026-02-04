@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Health Records - Doctor Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: #2563eb; /* Blue-600 */
+      color: white;
+      z-index: 999;
+      font-size: 14px;
+      padding: 6px 14px;
+      font-weight: 500;
+      border-radius: 8px;
+    }
+    .back-btn:hover {
+      transition: 0.2s;
+      background-color: #1e40af; /* Blue-800 */
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <!-- Back Button -->
+  <a href="{{ url_for('index_bp.home') }}" class="back-btn">⬅ Back</a>
+
+  <!-- Header -->
+  <header class="bg-blue-700 text-white py-6 shadow-lg text-center md:px-12">
+    <h1 class="text-3xl font-bold">Doctor Dashboard</h1>
+    <p class="text-sm md:text-base text-blue-100">Search and view patient health records</p>
+  </header>
+
+  <main class="p-4 md:p-12 space-y-8">
+    <form action="/search_patient" methods="POST">
+    <!-- Search Section -->
+    <section class="bg-white shadow-md rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4 text-blue-700">🔍 Search Patient</h2>
+      <div class="flex flex-col md:flex-row items-stretch gap-4">
+        <input id="searchInput" type="text" placeholder="Enter Patient ID or Name"
+          class="flex-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none">
+        <button id="searchBtn"
+          class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+          Search
+        </button>
+      </div>
+    </section>
+
+    <!-- Patient Record Section -->
+    <section id="patientRecord" class="hidden bg-white shadow-md rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-6 text-blue-700">📋 Patient Health Record</h2>
+
+      <!-- Patient Info -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="space-y-2">
+          <p><span class="font-bold text-gray-700">Name:</span> <span id="pName" class="text-gray-600"></span></p>
+          <p><span class="font-bold text-gray-700">Patient ID:</span> <span id="pId" class="text-gray-600"></span></p>
+        </div>
+        <div class="space-y-2">
+          <p><span class="font-bold text-gray-700">Age:</span> <span id="pAge" class="text-gray-600"></span></p>
+          <p><span class="font-bold text-gray-700">Gender:</span> <span id="pGender" class="text-gray-600"></span></p>
+        </div>
+      </div>
+
+      <!-- Medical History -->
+      <div class="mb-6">
+        <h3 class="font-semibold text-lg mb-2 text-blue-600">🩺 Medical History</h3>
+        <ul id="pHistory" class="list-disc list-inside text-gray-700 space-y-1"></ul>
+      </div>
+
+      <!-- Prescriptions -->
+      <div>
+        <h3 class="font-semibold text-lg mb-2 text-blue-600">💊 Prescriptions</h3>
+        <ul id="pPrescriptions" class="list-disc list-inside text-gray-700 space-y-1"></ul>
+      </div>
+    </section>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("searchBtn").addEventListener("click", async () => {
+      const query = document.getElementById("searchInput").value.trim();
+
+      if (!query) {
+        alert("⚠️ Please enter Patient ID or Name");
+        return;
+      }
+
+      try {
+        const response = await fetch("/search_patient", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query })
+        });
+
+        if (!response.ok) {
+          alert("⚠️ No patient found with that ID/Name!");
+          document.getElementById("patientRecord").classList.add("hidden");
+          return;
+        }
+
+        const patient = await response.json();
+
+        // Fill patient data
+        document.getElementById("patientRecord").classList.remove("hidden");
+        document.getElementById("pName").textContent = patient.name;
+        document.getElementById("pId").textContent = patient.id;
+        document.getElementById("pAge").textContent = patient.age;
+        document.getElementById("pGender").textContent = patient.gender;
+
+        document.getElementById("pHistory").innerHTML = patient.history.map(h => `<li>${h}</li>`).join("");
+        document.getElementById("pPrescriptions").innerHTML = patient.prescriptions.map(p => `<li>${p}</li>`).join("");
+      } catch (err) {
+        console.error(err);
+        alert("❌ Error fetching patient data!");
+      }
+    });
+  </script>
+</body>
+</html>

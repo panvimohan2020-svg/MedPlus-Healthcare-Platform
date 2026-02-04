@@ -1,0 +1,137 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+}
+
+body {
+    background-color: #333;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    height: 60px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    position: sticky;
+    top: 0;
+}
+
+.navbar h4 {
+    font-size: 20px;
+    color: #043500;
+    font-weight: bold;
+    font-variant:small-caps;
+    text-align:center;
+}
+
+.toggle-btn {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    display: none;
+    transform: translateY(-50%);
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background-color: #ffffff;
+    padding: 1rem 1rem;
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    overflow:hidden;
+}
+
+.sidebar h2 {
+    font-size: 24px;
+    margin-bottom: 1.5rem;
+}
+
+.orange {
+    color: #f97316;
+}
+
+.green {
+    color: #10b981;
+}
+
+.dashboard-menu {
+    list-style: none;
+}
+
+.dashboard-menu li {
+    margin-bottom: 1rem;
+}
+
+.dashboard-option {
+    text-decoration: none;
+    display: block;
+    padding: 10px 15px;
+    border-radius: 6px;
+    color: #333;
+    background-color: transparent;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.dashboard-option:hover {
+    background-color: #10b981;
+    color: white;
+}
+
+.dashboard-option.active {
+    background-color: #10b981;
+    color: white;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    background-color: #f9fafc;
+    min-height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        height: 100%;
+        background-color: #fff;
+        transform: translateX(-100%);
+        z-index: 999;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    .toggle-btn{
+        display: flex;
+    }
+    .main-content {
+        padding: 1rem;
+    }
+}

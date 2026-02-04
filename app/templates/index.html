@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPlus - Your Trusted Health Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="{{url_for('static',filename='css/style.css')}}" rel="stylesheet">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatAnimation {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
+        }
+
+        .service-card {
+            transition: all 0.5s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Header -->
+    <header class="relative z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">M</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white">
+                        Med<span class="text-emerald-400">Plus</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-300 hover:text-white transition-colors duration-200">About</a>
+                    <a href="#services" class="text-gray-300 hover:text-white transition-colors duration-200">Services</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-200">Contact</a>
+                    {% if session.get('user_email') or session.get('doctor_email') %}
+                        <a href="{{ url_for('dashboard_bp.profile') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg transition-all duration-200 transform hover:scale-105">Dashboard</a>
+                    {% else %}
+                        <div class="relative" id="login-dropdown-wrapper">
+                            <button id="login-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg transition-all duration-200 transform hover:scale-105">Login ▾</button>
+                            <div id="login-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-50">
+                                <a href="{{ url_for('user_bp.user_login') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">User Login</a>
+                                <a href="{{ url_for('doctor_bp.doctor_login') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Doctor Login</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" id="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg class="w-6 h-6 hidden" id="close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden mt-4 pb-4 hidden">
+                <nav class="flex flex-col space-y-4">
+                    <a href="#about" class="text-gray-300 hover:text-white transition-colors duration-200">About</a>
+                    <a href="#services" class="text-gray-300 hover:text-white transition-colors duration-200">Services</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-200">Contact</a>
+                    {% if session.get('user_email') or session.get('doctor_email') %}
+                        <a href="{{ url_for('dashboard_bp.profile') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg text-center">Dashboard</a>
+                    {% else %}
+                        <div class="flex flex-col">
+                            <button id="mobile-login-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg text-center">Login ▾</button>
+                            <div id="mobile-login-list" class="hidden mt-2 flex flex-col gap-2">
+                                <a href="{{ url_for('user_bp.user_login') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg text-center">User Login</a>
+                                <a href="{{ url_for('doctor_bp.doctor_login') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg text-center">Doctor Login</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative py-20 overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight animate-fade-in-up">
+                    Healthcare Made Simple for Rural India
+                </h1>
+                
+                <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+                    Access quality healthcare, consult doctors, check health conditions, and discover government schemes - all in one place.
+                </p>
+
+                <!-- Feature Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+                    <!-- AI Health Assistant -->
+                    <a href="{{url_for('chatbot_bp.chatbot_page')}}" class="service-card bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10 hover:border-emerald-400/30 transition-all duration-300 group">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🤖</div>
+                        <h3 class="text-xl font-semibold text-white mb-2">AI Health Assistant</h3>
+                        <p class="text-gray-300 text-sm">Get instant health advice and symptom analysis</p>
+                    </a>
+
+                    <!-- Doctor Consultation -->
+                    <a href="{{url_for('consult_bp.consult')}}" class="service-card bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10 hover:border-emerald-400/30 transition-all duration-300 group">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">👨‍⚕️</div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Consult Doctor</h3>
+                        <p class="text-gray-300 text-sm">Book appointments with qualified doctors</p>
+                    </a>
+
+                    <!-- Heart Health Predictor -->
+                    <a href="{{url_for('heart_bp.heart_predictor')}}" class="service-card bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10 hover:border-emerald-400/30 transition-all duration-300 group">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">❤️</div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Heart Health Check</h3>
+                        <p class="text-gray-300 text-sm">AI-powered cardiovascular risk assessment</p>
+                    </a>
+
+                    <!-- Government Schemes -->
+                    <a href="{{url_for('schemes_bp.government_schemes')}}" class="service-card bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10 hover:border-emerald-400/30 transition-all duration-300 group">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🏛️</div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Govt Schemes</h3>
+                        <p class="text-gray-300 text-sm">Access health insurance and benefits</p>
+                    </a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+                    <a href="{{url_for('user_bp.user_register')}}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Register Now - It's Free
+                    </a>
+                    <a href="#services" class="border border-white/20 text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/10 transition-all duration-300">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Comprehensive Healthcare Services</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Everything you need for better health - designed specifically for rural India
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- ArogyaSathi AI Assistant -->
+                <div class="service-card bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/10">
+                    <div class="flex items-start gap-6">
+                        <div class="text-6xl">🤖</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-3">ArogyaSathi - AI Health Assistant</h3>
+                            <p class="text-gray-300 mb-4">Chat with our intelligent health assistant in Hindi and English. Get instant answers about symptoms, medicines, and health conditions.</p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-gray-300">
+                                    <div class="w-2 h-2 bg-emerald-400 rounded-full mr-3"></div>
+                                    24/7 Available
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <div class="w-2 h-2 bg-emerald-400 rounded-full mr-3"></div>
+                                    Multilingual Support
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <div class="w-2 h-2 bg-emerald-400 rounded-full mr-3"></div>
+                                    Symptom Analysis
+                                </li>
+                            </ul>
+                            <a href="{{url_for('chatbot_bp.chatbot_page')}}" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold transition-all">
+                                Start Chat →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heart Disease Predictor -->
+                <div class="service-card bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/10">
+                    <div class="flex items-start gap-6">
+                        <div class="text-6xl">❤️</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Heart Disease Risk Predictor</h3>
+                            <p class="text-gray-300 mb-4">Advanced AI tool to assess your cardiovascular health. Get personalized recommendations based on your health parameters.</p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-gray-300">
+                                    <div class="w-2 h-2 bg-emerald-400 rounded-full mr-3"></div>
+                                    AI-Powered Analysis
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <div class="w-2 h-2 bg-emerald-400 rounded-full mr-3"></div>
+                                    Instant Results
+                                </li>
+                                <li class="flex items-center text-gray-300">
+                                    <div class="w-2 h-2 bg-emerald-400 rounded-full mr-3"></div>
+                                    Personalized Tips
+                                </li>
+                            </ul>
+                            <a href="{{url_for('heart_bp.heart_predictor')}}" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold transition-all">
+                                Check Now →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12 border-t border-white/10">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-emerald-400 mb-2">10K+</div>
+                    <div class="text-gray-300">Happy Patients</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-emerald-400 mb-2">500+</div>
+                    <div class="text-gray-300">Expert Doctors</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-emerald-400 mb-2">24/7</div>
+                    <div class="text-gray-300">Support</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-emerald-400 mb-2">99%</div>
+                    <div class="text-gray-300">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-900 border-t border-white/10">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">M</span>
+                        </div>
+                        <span class="text-2xl font-bold text-white">
+                            Med<span class="text-emerald-400">Plus</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Making healthcare accessible for every Indian, especially in rural areas.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{url_for('chatbot_bp.chatbot_page')}}" class="text-gray-300 hover:text-emerald-400 transition-colors duration-200">AI Assistant</a></li>
+                        <li><a href="{{url_for('consult_bp.consult')}}" class="text-gray-300 hover:text-emerald-400 transition-colors duration-200">Consultation</a></li>
+                        <li><a href="{{url_for('heart_bp.heart_predictor')}}" class="text-gray-300 hover:text-emerald-400 transition-colors duration-200">Heart Check</a></li>
+                        <li><a href="{{url_for('schemes_bp.government_schemes')}}" class="text-gray-300 hover:text-emerald-400 transition-colors duration-200">Govt Schemes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center text-gray-300">
+                            <span class="mr-3">📞</span>
+                            <span>+91 9337807794</span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <span class="mr-3">✉️</span>
+                            <span>medplus2025@gmail.com</span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <span class="mr-3">📍</span>
+                            <span>GIET University, Odisha</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-8 pt-8 text-center">
+                <p class="text-gray-300">
+                    © 2025 MedPlus. Made with ❤️ for Rural India
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Login dropdown (desktop)
+        const loginBtn = document.getElementById('login-btn');
+        const loginDropdown = document.getElementById('login-dropdown');
+        if (loginBtn) {
+            loginBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                loginDropdown.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', (ev) => {
+                if (!document.getElementById('login-dropdown-wrapper').contains(ev.target)) {
+                    loginDropdown.classList.add('hidden');
+                }
+            });
+        }
+
+        // Mobile login toggle
+        const mobileLoginBtn = document.getElementById('mobile-login-btn');
+        const mobileLoginList = document.getElementById('mobile-login-list');
+        if (mobileLoginBtn) {
+            mobileLoginBtn.addEventListener('click', () => {
+                mobileLoginList.classList.toggle('hidden');
+            });
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

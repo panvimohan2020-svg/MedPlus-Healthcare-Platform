@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Health Schemes - MedPlus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            color: #2563eb;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            background: #2563eb;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #1e40af;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #64748b;
+        }
+
+        .header .flag {
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+
+        .info-banner {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid #ff9933;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-banner .icon {
+            font-size: 2.5em;
+        }
+
+        .info-banner .content h3 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .info-banner .content p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .scheme-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scheme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .scheme-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .scheme-card h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            line-height: 1.3;
+        }
+
+        .scheme-card .description {
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .eligibility {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .eligibility strong {
+            color: #1e40af;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .eligibility p {
+            color: #64748b;
+            font-size: 0.9em;
+        }
+
+        .benefits {
+            margin-bottom: 20px;
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits li {
+            color: #64748b;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.9em;
+        }
+
+        .benefits li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .scheme-link {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .scheme-link:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .helpline {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .helpline h3 {
+            color: #1e40af;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .helpline-numbers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .helpline-item {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .helpline-item .number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1e40af;
+            margin: 10px 0;
+        }
+
+        .helpline-item .label {
+            color: #64748b;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 60px 10px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('index_bp.home') }}" class="back-btn">⬅ Back to Home</a>
+
+    <div class="container">
+        <div class="header">
+            <div class="flag">🇮🇳</div>
+            <h1>सरकारी स्वास्थ्य योजनाएं</h1>
+            <p>Government Health Schemes for All Indians</p>
+        </div>
+
+        <div class="info-banner">
+            <div class="icon">ℹ️</div>
+            <div class="content">
+                <h3>Healthcare for Every Indian</h3>
+                <p>The Government of India provides various health insurance and welfare schemes to ensure affordable healthcare for all citizens, especially for rural and economically weaker sections. These schemes are designed to reduce out-of-pocket expenditure and provide quality healthcare services.</p>
+            </div>
+        </div>
+
+        <div class="schemes-grid">
+            {% for scheme in schemes %}
+            <div class="scheme-card">
+                <span class="scheme-icon">{{ scheme.icon }}</span>
+                <h3>{{ scheme.name }}</h3>
+                <p class="description">{{ scheme.description }}</p>
+                
+                <div class="eligibility">
+                    <strong>Who Can Apply:</strong>
+                    <p>{{ scheme.eligibility }}</p>
+                </div>
+
+                <div class="benefits">
+                    <strong style="color: #1e40af; margin-bottom: 10px; display: block;">Key Benefits:</strong>
+                    <ul>
+                        {% for benefit in scheme.benefits %}
+                        <li>{{ benefit }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <a href="{{ scheme.link }}" target="_blank" class="scheme-link">
+                    Apply Now / Learn More →
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="helpline">
+            <h3>📞 Important Helpline Numbers</h3>
+            <p style="color: #64748b; margin-bottom: 20px;">Get immediate assistance for health emergencies and scheme information</p>
+            
+            <div class="helpline-numbers">
+                <div class="helpline-item">
+                    <div class="label">National Health Helpline</div>
+                    <div class="number">1800-180-1104</div>
+                </div>
+                <div class="helpline-item">
+                    <div class="label">PM-JAY Helpline</div>
+                    <div class="number">14555</div>
+                </div>
+                <div class="helpline-item">
+                    <div class="label">Ambulance Emergency</div>
+                    <div class="number">108</div>
+                </div>
+                <div class="helpline-item">
+                    <div class="label">Medical Emergency</div>
+                    <div class="number">102</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

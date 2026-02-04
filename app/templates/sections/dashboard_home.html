@@ -1,0 +1,306 @@
+<div class="dashboard-home">
+    <style>
+        .dashboard-home {
+            padding: 20px;
+            background: #f8fafc;
+        }
+        .welcome-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+        .welcome-banner h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.8rem;
+        }
+        .welcome-banner p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid #667eea;
+        }
+        .stat-card.urgent {
+            border-left-color: #f56565;
+        }
+        .stat-card.success {
+            border-left-color: #48bb78;
+        }
+        .stat-card.info {
+            border-left-color: #4299e1;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-divider {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .personal-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        .detail-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-size: 0.85rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .detail-value {
+            font-size: 1rem;
+            color: #2d3748;
+            font-weight: 500;
+        }
+        .appointments-list {
+            margin-top: 12px;
+        }
+        .appointment-item {
+            background: #f7fafc;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .appointment-item.past {
+            opacity: 0.7;
+            border-left-color: #cbd5e1;
+        }
+        .appointment-item.cancelled {
+            border-left-color: #f56565;
+            background: #fff5f5;
+        }
+        .appointment-info {
+            flex: 1;
+        }
+        .appointment-doctor {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+        .appointment-details {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 4px;
+        }
+        .appointment-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .appointment-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .appointment-status.confirmed {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .appointment-status.completed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .appointment-status.cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .appointment-status.rejected {
+            background: #fecaca;
+            color: #7f1d1d;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+        }
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        .no-appointments {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+    </style>
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+        <h1>Welcome, {{ user.name if user else doctor.name }}!</h1>
+        <p>Here's your dashboard overview. Manage your appointments and personal information.</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card success">
+            <div class="stat-label">Total Appointments</div>
+            <div class="stat-number">{{ total_appointments }}</div>
+        </div>
+        <div class="stat-card info">
+            <div class="stat-label">Upcoming Appointments</div>
+            <div class="stat-number">{{ upcoming_appointments }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Completed Appointments</div>
+            <div class="stat-number">{{ completed_appointments }}</div>
+        </div>
+    </div>
+
+    <!-- Appointments Section -->
+    <div class="section-divider">
+        <div class="section-title">📅 Your Appointments</div>
+        <div class="appointments-list">
+            {% if appointments %}
+                {% for appt in appointments %}
+                    <div class="appointment-item {% if appt.is_past %}past{% endif %} {% if appt.status == 'Rejected' %}cancelled{% endif %}">
+                        <div class="appointment-info">
+                            <div class="appointment-doctor">
+                                {% if appt.doctor_name %}
+                                    Dr. {{ appt.doctor_name }}
+                                {% else %}
+                                    {{ appt.user_name if appt.user_name else 'N/A' }}
+                                {% endif %}
+                            </div>
+                            <div class="appointment-details">
+                                📆 {{ appt.date }} at {{ appt.time }}
+                            </div>
+                            <div class="appointment-details">
+                                Status: <span class="appointment-status {{ appt.status.lower() }}">{{ appt.status }}</span>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-appointments">
+                    <p>No appointments scheduled yet. <a href="{{ url_for('consult_bp.consult') }}" style="color:#667eea;text-decoration:underline;">Book an appointment</a></p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Personal Information Section -->
+    <div class="section-divider">
+        <div class="section-title">👤 Personal Information</div>
+        <div class="personal-details">
+            {% if user %}
+                <div class="detail-item">
+                    <div class="detail-label">Full Name</div>
+                    <div class="detail-value">{{ user.name }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Email</div>
+                    <div class="detail-value">{{ user.email }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Phone</div>
+                    <div class="detail-value">{{ user.phone if user.phone else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Gender</div>
+                    <div class="detail-value">{{ user.sex if user.sex else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Date of Birth</div>
+                    <div class="detail-value">{{ user.dob if user.dob else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Blood Group</div>
+                    <div class="detail-value">{{ user.blood_group if user.blood_group else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Address</div>
+                    <div class="detail-value">{{ user.address if user.address else 'Not provided' }}</div>
+                </div>
+            {% elif doctor %}
+                <div class="detail-item">
+                    <div class="detail-label">Full Name</div>
+                    <div class="detail-value">{{ doctor.name }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Email</div>
+                    <div class="detail-value">{{ doctor.email }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Phone</div>
+                    <div class="detail-value">{{ doctor.phone if doctor.phone else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Gender</div>
+                    <div class="detail-value">{{ doctor.sex if doctor.sex else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Date of Birth</div>
+                    <div class="detail-value">{{ doctor.dob if doctor.dob else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Blood Group</div>
+                    <div class="detail-value">{{ doctor.blood_group if doctor.blood_group else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Address</div>
+                    <div class="detail-value">{{ doctor.address if doctor.address else 'Not provided' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Available Days</div>
+                    <div class="detail-value">{{ doctor.available_days if doctor.available_days else 'Not set' }}</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>

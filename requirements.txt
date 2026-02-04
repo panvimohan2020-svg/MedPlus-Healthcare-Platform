@@ -1,0 +1,8 @@
+Flask 
+openai<=1.0.0
+python-dotenv
+scikit-learn
+numpy
+pandas
+requests
+beautifulsoup4

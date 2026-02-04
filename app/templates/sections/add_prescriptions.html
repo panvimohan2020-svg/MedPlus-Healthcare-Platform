@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Prescription</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sections/add_prescriptions.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Add Prescription</h2>
+        <form action="{{ url_for('dashboard_bp.add_prescription') }}" method="POST">
+            <label for="user_email">Patient email:</label>
+            <input type="text" name="user_email" id="user_email" required>
+
+            <label for="disease">Diagnosis:</label>
+            <textarea name="disease" id="disease" rows="3" required></textarea>
+
+            <label for="date">Date:</label>
+            <input type="date" name="date" id="date" required>
+
+            <div class="medicine-section">
+                <h3>Medicines</h3>
+                <div id="medicine-list">
+                    <div class="medicine-row">
+                        <input type="text" name="medicine_name[]" placeholder="Medicine Name" required>
+                        <input type="text" name="dose[]" placeholder="Dose (e.g., 500mg)" required>
+                        <input type="text" name="time[]" placeholder="Time (e.g., Morning)" required>
+                        <button type="button" class="remove-btn" onclick="removeRow(this)"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addMedicine()">+ Add Medicine</button>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Prescription</button>
+        </form>
+    </div>
+
+    <script>
+        function addMedicine() {
+            const medicineList = document.getElementById("medicine-list");
+            const row = document.createElement("div");
+            row.className = "medicine-row";
+            row.innerHTML = `
+                <input type="text" name="medicine_name[]" placeholder="Medicine Name" required>
+                <input type="text" name="dose[]" placeholder="Dose (e.g., 500mg or 500mL)" required>
+                <input type="text" name="time[]" placeholder="Time (e.g., Morning)" required>
+                <button type="button" class="remove-btn" onclick="removeRow(this)"><i class="fas fa-trash"></i></button>
+            `;
+            medicineList.appendChild(row);
+        }
+
+        function removeRow(btn) {
+            btn.parentElement.remove();
+        }
+    </script>
+</body>
+</html>

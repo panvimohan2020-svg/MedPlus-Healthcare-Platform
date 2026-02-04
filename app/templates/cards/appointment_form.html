@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment | MedPlus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cards/consultation.css') }}">
+</head>
+<body>
+  <a href="{{ url_for('index_bp.home') }}" class="back-btn btn btn-outline-primary">⬅ Back</a>
+  <div class="consultation-form" style="max-width:600px;margin:32px auto;">
+    <h2>Book Appointment with Dr. {{ doctor.doctor_name }}</h2>
+    <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+    <div id="appointmentArea">
+    <form id="appointmentForm" method="POST" action="{{ url_for('consult_bp.create_appointment') }}">
+      <input type="hidden" name="doctor_email" value="{{ doctor.doctor_email }}">
+      <input type="hidden" name="doctor_name" value="{{ doctor.doctor_name }}">
+
+      <label for="date">Select Date</label>
+      <input id="date" name="date" type="date" required value="{{ selected_date or '' }}">
+
+      <label for="time">Select Time</label>
+      <input id="time" name="time" type="time" required value="{{ selected_time or '' }}">
+
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="Any symptoms or notes for the doctor"></textarea>
+
+      <button type="submit" style="margin-top:12px;">Confirm Appointment</button>
+    </form>
+    </div>
+    <div id="resultMessage" role="status" aria-live="polite" style="margin-top:16px;display:none;">
+      <!-- success message will be shown here -->
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById('appointmentForm');
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const payload = {};
+      formData.forEach((v,k) => payload[k] = v);
+
+      const submitBtn = form.querySelector('button[type=submit]');
+      const origText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      try {
+        // use the AJAX endpoint that returns JSON
+        const res = await fetch("/appointments/create-ajax", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        let data = null;
+        const text = await res.text();
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch (parseErr) {
+          console.error('Failed to parse JSON response', parseErr, text);
+          alert('Server returned an unexpected response. Check server logs.');
+          return;
+        }
+
+        if (res.ok && data.success) {
+          // Show inline confirmation to the user instead of redirecting
+          const result = document.getElementById('resultMessage');
+          const appointmentArea = document.getElementById('appointmentArea');
+          appointmentArea.style.display = 'none';
+          result.style.display = 'block';
+          result.innerHTML = `<div style="padding:16px;border-radius:8px;background:#e9f7ef;color:#064d2a;border:1px solid #b7ebc6;">Appointment request sent to the doctor.<br><small>Appointment ID: ${data.appointment_id || 'N/A'}</small></div><p style="margin-top:8px;"><a href="{{ url_for('index_bp.home') }}">Return to Home</a></p>`;
+        } else {
+          alert('Error: ' + (data.error || data.message || 'Unknown error'));
+        }
+      } catch (err) {
+        console.error('Network or fetch error', err);
+        alert('Network error: ' + (err.message || err));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origText;
+      }
+    });
+  </script>
+</body>
+</html>

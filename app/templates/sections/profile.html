@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | MedPlus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sections/profile.css') }}">
+    <style>
+        body {
+            background: #f4f6fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .profile-card {
+            background: #fff;
+            max-width: 480px;
+            margin: 40px auto;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .profile-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e0e6ed;
+            background: #f0f2f7;
+        }
+        h2 {
+            margin: 0 0 4px 0;
+            font-size: 1.7rem;
+            color: #2d3748;
+        }
+        .profile-info p {
+            margin: 10px 0;
+            font-size: 1.05rem;
+            color: #444;
+        }
+        .profile-info strong {
+            color: #1a202c;
+            min-width: 120px;
+            display: inline-block;
+        }
+        .profile-info a {
+            margin-left: 12px;
+            font-size: 0.98rem;
+            color: #3182ce;
+            text-decoration: none;
+        }
+        .profile-info a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 28px 0 18px 0;
+        }
+        .time-slot-container {
+            margin-top: 18px;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .time-slot-container h2 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #2b6cb0;
+        }
+        .time-inputs label,
+        .days-selection p {
+            font-weight: 500;
+            color: #2d3748;
+        }
+        .time-inputs {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+        .time-inputs input[type="time"] {
+            padding: 4px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #fff;
+        }
+        .days-selection {
+            margin-bottom: 14px;
+        }
+        .day-checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin: 8px 0 12px 0;
+        }
+        .day-checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.98rem;
+        }
+        .save-btn {
+            background: #3182ce;
+            color: #fff;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .save-btn:hover {
+            background: #225ea8;
+        }
+        .form-message {
+            margin-top: 10px;
+            color: #e53e3e;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('index_bp.home') }}" class="back-btn btn btn-outline-primary">⬅ Back</a>
+
+    <div class="profile-card">
+        {% if user %}
+        <div class="profile-header">
+            <img class="profile-img" src="{{ url_for('static', filename='images/default_profile_png') }}" alt="Profile Picture">
+            <div>
+                <h2>{{ user.name }}</h2>
+                <span style="color:#718096;">Patient</span>
+            </div>
+        </div>
+        <div class="profile-info">
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Phone:</strong>
+                {% if user.phone %}
+                    {{ user.phone }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='phone_number') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='phone_number') }}">Add</a>
+                {% endif %}
+            </p>
+            <p><strong>Sex:</strong>
+                {% if user.sex %}
+                    {{ user.sex }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='sex') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='sex') }}">Add</a>
+                {% endif %}
+            </p>
+            <p><strong>Date of birth:</strong>
+                {% if user.dob %}
+                    {{ user.dob }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='date of birth') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='date of birth') }}">Add</a>
+                {% endif %}
+            </p>
+            <p><strong>Blood Group:</strong>
+                {% if user.blood_group %}
+                    {{ user.blood_group }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='blood_group') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='blood_group') }}">Add</a>
+                {% endif %}
+            </p>
+            <p><strong>Address:</strong>
+                {% if user.address %}
+                    {{ user.address }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='address') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='address') }}">Add</a>
+                {% endif %}
+            </p>
+        </div>
+        {% else %}
+        <div class="profile-header">
+            <img class="profile-img" src="{{ url_for('static', filename='images/default_profile_png') }}" alt="Profile Picture">
+            <div>
+                <h2>{{ doctor.name }}</h2>
+                <span style="color:#718096;">Doctor</span>
+            </div>
+        </div>
+        <div class="profile-info">
+            <p><strong>Email:</strong> {{ doctor.email }}</p>
+            <p><strong>Phone:</strong>
+                {% if doctor.phone %}
+                    {{ doctor.phone }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='phone_number') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='phone_number') }}">Add</a>
+                {% endif %}
+            </p>
+            <p><strong>Gender:</strong>
+                {% if doctor.gender %}
+                    {{ doctor.gender }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='sex') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='sex') }}">Add</a>
+                {% endif %}
+            </p>
+            <p><strong>Date of birth:</strong>
+                {% if doctor.age %}
+                    {{ doctor.age }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='age') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='age') }}">Add</a>
+                {% endif %}
+            </p>
+            <p><strong>Blood Group:</strong>
+                {% if doctor.blood_group %}
+                    {{ doctor.blood_group }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='blood_group') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='blood_group') }}">Add</a>
+                {% endif %}
+            </p>
+            <p><strong>Address:</strong>
+                {% if doctor.address %}
+                    {{ doctor.address }}
+                    <a href="{{ url_for('dashboard_bp.edit_field', field='address') }}">Edit</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard_bp.add_field', field='address') }}">Add</a>
+                {% endif %}
+            </p>
+        </div>
+    <!-- ...existing code... -->
+<hr>
+<div class="time-slot-container">
+    <h2>Set Available Time Slots</h2>
+    {% if doctor.available_days and doctor.entry_time and doctor.exit_time and not request.args.get('edit') %}
+        <p><strong>Days:</strong> {{ doctor.available_days }}</p>
+        <p><strong>Entry Time:</strong> {{ doctor.entry_time }}</p>
+        <p><strong>Exit Time:</strong> {{ doctor.exit_time }}</p>
+        <a href="{{ url_for('dashboard_bp.profile', edit=1) }}" class="save-btn" style="background:#f6ad55;color:#222;">Edit</a>
+    {% else %}
+        <form method="POST" action="{{ url_for('dashboard_bp.add_time_slot') }}">
+            <div class="time-inputs">
+                <label for="entry_time">Entry Time:</label>
+                <input type="time" id="entry_time" name="entry_time" value="{{ doctor.entry_time or '' }}" required>
+                <label for="exit_time">Exit Time:</label>
+                <input type="time" id="exit_time" name="exit_time" value="{{ doctor.exit_time or '' }}" required>
+            </div>
+            <div class="days-selection">
+                <p>Select Available Days:</p>
+                <div class="day-checkboxes">
+                    {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+                    <label class="day-checkbox-label">
+                        <input type="checkbox" name="available_days" value="{{ day }}"
+                           >
+                        {{ day }}
+                    </label>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="save-btn">Save Availability</button>
+            </div>
+            {% if message %}
+            <div class="form-message">{{ message }}</div>
+            {% endif %}
+        </form>
+    {% endif %}
+</div>
+        {% endif %}
+    </div>  
+
+      

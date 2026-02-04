@@ -1,0 +1,56 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/add_field.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('dashboard_bp.profile') }}" class="back-btn btn btn-outline-primary">
+        ⬅ Back
+    </a>
+    <div class="field-container">
+    <h2>{{field.title()}} Information</h2>
+    <form method="POST">
+        {% if field== 'name' or field=='address'  %}   
+            <label for="value">Enter {{field}}</label>
+            <input type="text" name='value' required>
+        {%elif field=='blood_group'%}
+            <label for="blood_group">Add Blood Group </label>
+            <select name="value" id="blood_group">
+                <option value="">Select--</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+            
+        {%elif field=='sex'%}
+            <label for="sex">Add Gender </label>
+            <select name="value" id="sex">
+                <option value="">Select--</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+                
+            </select>
+            
+        {%elif field=='phone_number'%}        
+            <label for="value">Enter {{field.title()}}</label>
+            <input type="number" name='value' required>
+        {% else %} 
+            <label for="value">Enter {{field}}</label>
+            <input type="date" name="value" id="date" required>
+        {% endif %}      
+        <button type="submit" >Save</button>   
+    </form>
+    </div>
+   
+</body>
+</html>
